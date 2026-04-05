@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Carrera de Manuel — GELP</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080c14;color:#e0e4ec;font-family:'Nunito Sans',sans-serif;min-height:100vh}
+.gc{max-width:540px;margin:0 auto;padding:16px}
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85vh;text-align:center;animation:fi .8s}
+.i-tag{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#4a9eff;margin-bottom:14px;opacity:.7}
+.i-title{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:6px}
+.i-club{font-family:'Oswald',sans-serif;font-size:17px;font-weight:500;color:#4a9eff;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+.i-desc{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:380px;margin-bottom:36px}
+.btn-main{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#1e50aa,#4a9eff);border:none;padding:13px 44px;border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-main:hover{transform:scale(1.03);box-shadow:0 0 25px rgba(74,158,255,.25)}
+.btn-main:active{transform:scale(.98)}
+.scene{animation:si .5s}
+.hdr{padding:12px 0;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center}
+.hdr-l{display:flex;align-items:center;gap:9px}
+.hdr-shield{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1e50aa,#4a9eff);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:11px;color:#fff}
+.hdr-club{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.hdr-r{display:flex;gap:10px;align-items:center}
+.hdr-tag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(74,158,255,.12);color:#4a9eff;border:1px solid rgba(74,158,255,.15)}
+.hdr-date{font-size:11px;color:rgba(255,255,255,.28)}
+.card{padding:18px;background:linear-gradient(145deg,rgba(30,50,90,.3),rgba(15,20,35,.45));border:1px solid rgba(74,158,255,.1);border-radius:12px;position:relative;overflow:hidden;margin-bottom:12px}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4a9eff,transparent 70%)}
+.card-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4a9eff;margin-bottom:5px}
+.card-title{font-family:'Oswald',sans-serif;font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#fff;line-height:1.2;margin-bottom:10px}
+.card-body{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.58)}
+.info{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.info-i{flex:1;min-width:65px;padding:7px 9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:7px;text-align:center}
+.info-l{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:2px}
+.info-v{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;color:#fff}
+.q-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:center;gap:11px;padding:13px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:9px;cursor:pointer;transition:all .15s;text-align:left;color:#e0e4ec;width:100%}
+.opt:hover{background:rgba(74,158,255,.06);border-color:rgba(74,158,255,.22)}
+.opt-icon{width:30px;height:30px;border-radius:50%;background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.16);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:#4a9eff;flex-shrink:0}
+.opt-c{flex:1}
+.opt-t{font-size:13px;font-weight:600;color:#fff;margin-bottom:1px}
+.opt-s{font-size:12px;color:rgba(255,255,255,.32);line-height:1.4}
+.opt.sel{border-color:rgba(74,158,255,.4);background:rgba(74,158,255,.08)}
+.opt.dim{opacity:.15;pointer-events:none}
+.res{display:none;margin-top:11px;padding:15px;background:linear-gradient(145deg,rgba(30,50,90,.2),rgba(10,14,23,.35));border:1px solid rgba(74,158,255,.1);border-radius:9px;font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.65);animation:fi .4s}
+.nbtn{display:none;margin-top:14px;font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#4a9eff;background:rgba(74,158,255,.07);border:1px solid rgba(74,158,255,.18);padding:10px;border-radius:8px;cursor:pointer;transition:all .15s;width:100%;text-align:center}
+.nbtn:hover{background:rgba(74,158,255,.13)}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;text-align:center;animation:fi .8s}
+.end-l{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#4a9eff;margin-bottom:10px}
+.end-t{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.15;margin-bottom:14px;max-width:420px}
+.end-b{font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;max-width:420px;margin-bottom:28px}
+.joke{margin-top:20px;padding:18px;border-radius:12px;text-align:center;position:relative;overflow:hidden}
+.joke::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#1a3a8f 0%,#1a3a8f 50%,#ffffff 50%,#ffffff 100%);opacity:.12}
+.joke-text{font-size:13px;color:rgba(255,255,255,.55);font-style:italic;position:relative;z-index:1}
+.flag{display:flex;justify-content:center;gap:0;margin-top:14px;position:relative;z-index:1}
+.flag-stripe{width:40px;height:24px}
+.flag-stripe:first-child{background:#1a3a8f;border-radius:4px 0 0 4px}
+.flag-stripe:last-child{background:#fff;border-radius:0 4px 4px 0}
+.rbtn{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4a9eff;background:rgba(74,158,255,.07);border:1px solid rgba(74,158,255,.18);padding:11px 32px;border-radius:8px;cursor:pointer;transition:all .15s;margin-top:24px}
+.rbtn:hover{background:rgba(74,158,255,.13)}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes si{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="gc" id="app"></div>
+<script>
+let S=0,ci=0,lastStayed=true;
+const $=id=>document.getElementById(id);
+const app=$('app');
+
+const scenes=[
+// ESCENA 1
+{
+  date:'Marzo 2006',tag:'Clausura 2006',label:'Evento de carrera',
+  title:'Troglio te cita al banco',
+  body:'Estás atándote los botines en el vestuario de Reserva cuando cae el utilero. "Eh, Manuel. Dejá eso y andá para el lado de Primera que te quiere ver Troglio." Cruzás el pasillo con el corazón en la boca. Pedro está tomando mate en su oficina, te señala la silla con la bombilla y ni te deja sentarte: "Herner está jodido de la rodilla. El domingo con Colón te necesito en el banco. ¿Estás o no estás?" Tenés 17 años y te acaban de preguntar si estás.',
+  info:[['DT','Troglio'],['Rival','Colón'],['Cancha','Único LP'],['Tu edad','17']],
+  prompt:'Volvés a tu casa en el 273. ¿Qué hacés?',
+  choices:[
+    {t:'Le escribís a Carli, tu representante',s:'"Carli, Troglio me citó." El tipo siempre te da buenos consejos, es más vivo que vos. Pero a veces te maneja más de lo que te gustaría.',r:'Carli te llama en diez segundos. "Bien, nene, bien. Escuchame: no hables con nadie del club todavía, dejame mover un par de fichas. Yo me encargo." Cortás y te quedás pensando. Carli siempre tiene un plan. El problema es que a veces sus planes son más de él que tuyos.',fx:()=>{S+=1}},
+    {t:'No le decís a nadie',s:'Si hablás, la cagás. Aparte ni sabés si vas a entrar. Mejor callarse la boca.',r:'Llegás a tu casa, Claudia hizo milanesas. "¿Cómo te fue?" "Bien." Te encerrás en la pieza, te tirás en la cama y te quedás mirando la mancha de humedad del techo. No es que no quieras contarles. Es que si lo decís en voz alta y después Herner se recupera y no vas ni al banco, te morís. Te dormís a las cuatro pensando en cómo carajo se marca a un 9 de Primera.',fx:()=>{S+=3}},
+    {t:'Esperás a Rafa, tu viejo',s:'Arqueólogo, hincha enfermo de Gimnasia. Llega tarde de dar clases en la facultad.',r:'Rafa llega a las once, se saca los anteojos, va derecho a la heladera. "Papá, me citó Troglio para el domingo." Se queda con la puerta de la heladera abierta como tres segundos. Después la cierra, se sienta, te mira y te dice: "Bueno. Esta semana no sos ni hijo, ni amigo, ni novio de nadie. Sos jugador de Gimnasia. ¿Me escuchaste?" Nadie en tu vida te dijo algo tan justo en tan poco tiempo.',fx:()=>{S+=2}}
+  ]
+},
+// ESCENA 2
+{
+  date:'Agosto 2006',tag:'Apertura 2006',label:'Decisión táctica',
+  title:'El puesto que no es el tuyo',
+  body:'Martes de práctica en Estancia Chica. Troglio te agarra después del partido de entrenamiento. "Vení, sentate. Licht se hizo un desgarro de la san puta, no llega al sábado. Necesito un lateral izquierdo que tenga ida y vuelta. Sé que vos sos volante, pero no tengo a otro." Te está pidiendo que juegues en un puesto que no es el tuyo, contra Lanús, que te presiona como loco arriba. Si la cagás ahí, quedás pegado.',
+  info:[['DT','Troglio'],['Rival','Lanús'],['Pedido','Jugar de lateral'],['Tu puesto','Volante']],
+  prompt:'¿Qué le decís?',
+  choices:[
+    {t:'"Poneme donde quieras, Pedro"',s:'Sumás minutos. Pero si rendís bien de lateral, capaz no jugás de volante nunca más.',r:'Jugás los 90. No la descosés pero no desentonás. Hacés una subida en el segundo tiempo que casi termina en gol. En la conferencia, un periodista le pregunta a Troglio si encontró un lateral nuevo. Pedro sonríe: "Y… el pibe tiene pinta, ¿no?" En el vestuario, Gentiletti te dice: "Bien, eh. Pero ojo que de ahí no te sacan más." Lo dice con buena onda. Pero vos sabés que tiene razón.',fx:()=>{S+=1}},
+    {t:'"Mirá, Pedro, yo soy volante. Prefiero esperar mi chance ahí"',s:'Arriesgás que se caliente y no te cite más. Pero le dejás claro qué jugador querés ser.',r:'Troglio se queda callado un segundo largo. "Está bien, pibe. Respeto." No te cita ni al banco las siguientes dos fechas. Volvés a entrenar con la Reserva. Los pibes te preguntan qué pasó y vos decís "nada, tema táctico". Mentira: te comés las uñas cada sábado mirando el partido por tele. Pero cuando Troglio te vuelve a llamar, tres semanas después, es para jugar de volante. En tu puesto. Donde sos vos.',fx:()=>{S+=2}}
+  ]
+},
+// ESCENA 3
+{
+  date:'Noviembre 2006',tag:'Apertura 2006',label:'El clásico',
+  title:'Se viene Estudiantes',
+  body:'El clásico platense. El año pasado fue el 7-0 que todavía duele en cada esquina de La Plata. El Pocho, tu mejor amigo desde los 12, te manda un mensaje: "Si entrás y metés un gol te hago un asado todos los domingos por un año." Mari, tu novia, te pide que la llames después del partido pase lo que pase. Troglio te pone en el banco. Vas 0-0, quedan 20 minutos. Te mira y te dice: "Calentá." Pero también le dice a Verón. Solo entra uno.',
+  info:[['Rival','Estudiantes'],['Resultado','0-0'],['Minuto','70\''],['Contexto','Clásico platense']],
+  prompt:'Troglio te pregunta si estás listo. ¿Qué le decís?',
+  choices:[
+    {t:'"Poné al que vos sientas, míster"',s:'Le dejás la decisión a él. Puede que entre Verón y vos te quedes sentado.',r:'Troglio duda y manda a Verón. No entrás. Gimnasia empata 0-0. En el vestuario te querés morir. El Pocho te manda un audio: "La próxima va a ser, hermano." Pero Troglio te busca antes de irte y te dice: "Me gustó tu actitud. La semana que viene arrancás." Y cumple. A veces ganar es saber esperar.',fx:()=>{S+=3}},
+    {t:'"Estoy listo, poneme"',s:'Mostrás hambre. Pero capaz parecés que te creés más que tu compañero.',r:'Troglio te mira y te pone. Entrás y el clásico te come. La pelota te quema, errás un pase de tres metros, el Único te silba. Salís con la cabeza gacha. Mari te espera afuera del estadio y no te dice nada, solo te agarra la mano. Esa noche Carli te llama: "Un clásico no te define, nene. Pero la próxima medí los tiempos." Tiene razón. Apuraste algo que no estaba maduro.',fx:()=>{S-=1}}
+  ]
+},
+// ESCENA 4
+{
+  date:'Enero 2008',tag:'Clausura 2008',label:'Nuevo ciclo',
+  title:'Se fue Troglio, se fue todo',
+  body:'Troglio se fue hace meses. Después vino el Topo Sanguinetti, leyenda del club. El plantel se desarmó: Licht, Lobos, Gentiletti, todos afuera. Carli te cita en un bar de diagonal 80 y te dice: "Nene, el barco se hunde. Yo tengo un par de opciones para sacarte, pero también se abre una puerta: con todos los que se fueron, vos podés ser titular indiscutido. ¿Qué preferís?" El Pocho, que labura en un taller y mira todos los partidos por tele, te manda un audio: "Si vos también te vas, ¿quién queda?"',
+  info:[['DT','Sanguinetti'],['Contexto','Éxodo de jugadores'],['Tu edad','19'],['Situación','Oportunidad o riesgo']],
+  prompt:'¿Qué le respondés a Carli?',
+  choices:[
+    {t:'"Deciles que no. Me quedo en Gimnasia"',s:'Te comprometés con el club en el peor momento. Podés ser titular, pero también hundirte con el equipo.',r:'Te quedás. Sanguinetti te da la titularidad. Jugás los primeros tres partidos, Gimnasia pierde dos. La cancha empieza a pesar. Pero una tarde fría en el Bosque, con 8 mil tipos nada más, cantan tu nombre. Volvés a tu casa y el Pocho te está esperando con dos cervezas. "Escuché tu nombre en la cancha, boludo. Desde la tele." Te chocás la lata con él sin decir nada. No hace falta.',fx:()=>{S+=2}},
+    {t:'"Fijate qué hay, Carli. Yo quiero seguir creciendo"',s:'Confiás en Carli. El tipo siempre te dio buenos consejos. Capaz tiene algo interesante.',r:'Carli se mueve rápido. Te consigue una prueba en Vélez. Vas una semana, entrenás bien, pero al final no se da. Volvés a Gimnasia con la cola entre las patas. Sanguinetti te recibe sin decirte nada. Te pone de titular igual. Pero en el vestuario se corrió la voz de que te quisiste ir. Mari te dice: "¿Estás seguro de que Carli sabe lo que hace?" Vos no contestás, porque no estás seguro de nada.',fx:()=>{S-=1}}
+  ]
+},
+// ESCENA 5
+{
+  date:'Junio 2009',tag:'Promoción 2009',label:'El abismo',
+  title:'Gimnasia perdió 3-0 la ida',
+  body:'Promoción contra Atlético Rafaela. Ida en Santa Fe: 3-0. Un espanto. En el micro de vuelta nadie habla. Madelón va sentado adelante mirando por la ventanilla como si el asfalto le fuera a dar respuestas. Cuando llegan a Estancia Chica a las 3 de la mañana, los están esperando 200 hinchas. No para putearlos: para alentarlos. "¡Vamos Lobo, hay vuelta!", gritan bajo la llovizna. Claudia te llama al celular, está muy preocupada por tu presente en el club.',
+  info:[['DT','Madelón'],['Promo ida','Rafaela 3-0'],['Vuelta','El Bosque'],['Hay que ganar','3-0 o más']],
+  prompt:'Faltan 3 días. ¿Cómo los encarás?',
+  choices:[
+    {t:'Pedís hablar con el grupo antes de salir a la cancha',s:'No sos el capitán ni mucho menos. Pero sentís que tenés algo para decir. Capaz te mandan a callar.',r:'El sábado, antes de salir, pedís la palabra. "Déjenme decir algo." San Esteban te mira desde el fondo del vestuario, Madelón cruza los brazos. "Yo soy de La Plata. Mi viejo es de Gimnasia, mi abuelo era de Gimnasia. Afuera hay 30 mil tipos que no durmieron en toda la puta semana. No les podemos fallar. No hoy." Silencio. El Negro San Esteban se para y dice "tiene razón el pibe". Salen a la cancha. Gimnasia gana 3-0. Se salva. El Bosque explota. Te tirás al piso y llorás. El Pocho te manda un audio que es puro ruido de tribuna y gritos. No dice una palabra. No hace falta.',fx:()=>{S+=4}},
+    {t:'Te concentrás en lo tuyo, nada de discursos',s:'Vos sos un pibe. Las arengas son para los que tienen 400 partidos, no para vos.',r:'No abrís la boca. Entrenás como un animal toda la semana. El sábado te comés la cancha. Gimnasia gana 3-0. El gol del empate global es un centro tuyo que cabezea Romero. Pero en el festejo, mientras todos se abrazan y lloran, vos sentís que te guardaste algo. Que podrías haber empujado al grupo cuando estaban muertos. No en la cancha. Antes. En el vestuario, cuando las palabras importan más que las piernas.',fx:()=>{S+=2}}
+  ]
+},
+// ESCENA 6
+{
+  date:'Marzo 2010',tag:'Clausura 2010',label:'La oferta',
+  title:'Carli tiene algo grande',
+  body:'Pasaron DTs como por una puerta giratoria: Sanguinetti, Madelón, Cocca. Gimnasia no levanta. Una mañana Carli te cita en un bar de diagonal 80. Llega con un sobre. "Escuchame bien. Racing preguntó por vos. Tres años de contrato, el doble de guita. Es ahora, Manuel." A la noche, Mari te dice: "Yo te sigo a donde vayas. Pero pensalo bien." El Pocho te manda un mensaje de una línea: "Si te vas, te mato."',
+  info:[['Club interesado','Racing'],['Contrato','3 años'],['Situación GELP','Pelea descenso'],['Tu edad','21']],
+  prompt:'¿Qué hacés?',
+  choices:[
+    {t:'Le decís a Carli que arregle con Racing',s:'Es un paso adelante. Más guita, más vidriera. Pero te vas de tu club cuando peor la está pasando.',r:'Firmás en Avellaneda. Primer entrenamiento: otro vestuario, otra plata, otra presión. Todo es más grande y más frío. El día que te vas de Estancia Chica, el utilero te agarra del brazo: "Volvé, eh." No le contestás porque si abrís la boca llorás. Mari te ayuda a armar las cajas. El Pocho no te contesta los mensajes por una semana. Después te manda un audio: "Seguís siendo mi hermano, boludo. Pero no te perdono."',fx:()=>{S+=1}},
+    {t:'"No, Carli. Me quedo. Este club me necesita"',s:'Rechazás la mejor oferta de tu carrera. Carli no lo puede creer.',r:'Carli se queda mudo un segundo. "Estás loco, pibe. Pero te banco." Gimnasia sigue cayéndose a pedazos, no pagan sueldos en septiembre. Pero una tarde, después de ganarle a Arsenal de visitante, Rafa te manda un mensaje: "Hoy vi al pibe del que siempre estuve orgulloso." Te lo leés diez veces. El Pocho te espera en la puerta del Bosque el domingo siguiente con facturas y mate. "Sabía que te quedabas", te dice. "Sos boludo, pero de los buenos."',fx:()=>{S+=3}}
+  ]
+},
+// ESCENA 7
+{
+  date:'Junio 2011',tag:'Promoción 2011',label:'El final',
+  title:'Gimnasia desciende',
+  body:'Promoción contra San Martín de San Juan. Ida allá: 0-1. Vuelta en el Bosque: Gimnasia empata 1-1. Global 1-2. Se acabó. El pitazo final es lo más parecido a un velorio que vas a vivir en tu vida. Los jugadores se tiran al piso. La tribuna no se va. Aplauden llorando. Alguien desde la popular grita "¡Vamos a volver, carajo!" y se le quiebra la voz a mitad de frase. Tenés 22 años y tu club se va a la B Nacional.',
+  info:[['Promo','vs San Martín SJ'],['Ida','0-1'],['Vuelta','1-1'],['Global','1-2']],
+  prompt:'Pasan los días. ¿Qué hacés con tu carrera?',
+  choices:[
+    {t:'Te quedás a pelear el ascenso',s:'Te bajás el sueldo, te quedás en la B. Si no bancás ahora, ¿para qué te quedaste antes?',r:()=>{let t='Te bajás el sueldo a la mitad. Varios se van. Vos firmás la renovación sin leer una línea. La B es otro mundo: canchas rotas, árbitros que no sabés de dónde los sacan, viajes de 14 horas a Salta con el micro sin aire. Pero cada vez que salís al Bosque con la azul y blanca, los pibes de la tribuna te gritan "¡Quedate para siempre, Manuel!"';return t},fx:()=>{S+=3;lastStayed=true}},
+    {t:'Le pedís a Carli que te saque',s:'Tenés 22 años y piernas para jugar en Primera. Quedarte es tirarte a morir.',r:()=>{let t='Carli se mueve en dos días. Te consigue club en Primera. "Te lo dije, nene, para eso estoy." El día que te vas de Estancia Chica, el utilero —un viejo que está en el club hace 30 años— te agarra del brazo, te mira a los ojos y te dice: "Volvé, eh." No le contestás porque si abrís la boca llorás.';if(S>=8)t+=' Mari te ayuda con las valijas. "Vas a estar bien", te dice. Y le creés.';else t+=' Mari te manda un mensaje: "Suerte. Te espero." No sabés bien qué espera. Pero agradecés que esté.';return t},fx:()=>{S+=1;lastStayed=false}}
+  ]
+},
+// ESCENA 8
+{
+  date:'Diciembre 2011',tag:'Post-descenso',label:'Después de la tormenta',
+  title:'¿Y ahora qué?',
+  body:()=>{if(lastStayed)return 'Pasaron seis meses desde el descenso. El club es un velorio. Se fueron casi todos. La B Nacional es un mundo raro: canchas de tierra, vestuarios que se llueven, árbitros que cobran cualquier cosa. Pero los hinchas siguen viniendo. Menos, pero vienen. El Pocho no faltó a un solo partido. Mari te esperó después de cada uno. Una tarde de entrenamiento, un pibe de 15 te pregunta: "¿Vos por qué te quedaste?" No sabés bien qué contestarle.';return 'Llevás unos meses en el club nuevo. Las cosas van bien, pero cada domingo mirás los resultados de Gimnasia en el celular y se te aprieta el pecho. El Pocho te manda audios después de cada partido: "Perdimos otra vez, boludo." Carli te dice que te concentres en lo tuyo. Mari te nota raro los domingos. "¿Estás acá o estás en La Plata?", te pregunta un día.'},
+  info:()=>lastStayed?[['Club','Gimnasia (B Nacional)'],['Tu edad','22'],['Situación','Peleando abajo'],['Sueldo','La mitad']]:[['Club','Nuevo equipo (Primera)'],['Tu edad','22'],['Situación','Adaptándote'],['Gimnasia','En la B']],
+  prompt:()=>lastStayed?'El pibe de 15 te queda mirando. ¿Qué le decís?':'Un domingo, Gimnasia juega un partido clave por el ascenso. ¿Qué hacés?',
+  choices:[
+    {t:()=>lastStayed?'"Porque este club es mi casa"':'Vas al Bosque a ver el partido',s:()=>lastStayed?'Lo decís simple, sin discurso. Pero lo sentís en serio.':'No jugás ahí, pero es tu club. Querés estar.',r:()=>{if(lastStayed&&S>=9)return 'El pibe asiente y se va a entrenar. Dos años después, Troglio vuelve. Vos sos el capitán. Gimnasia le gana a Instituto 2-0 en Córdoba y asciende. Esa noche el Pocho te llama llorando. "Te dije que te quedases, boludo. Te dije." No puede hablar más. Vos tampoco.';if(lastStayed)return 'El pibe asiente y se va a entrenar. Dos años después, con Troglio de vuelta, Gimnasia asciende. Vos estás en el plantel. No sos la figura, pero sos el que nunca se fue. Y en este club, eso se respeta más que un gol.';if(S>=9)return 'Vas al Bosque. Te metés en la popular con una campera. Cantás 90 minutos. Gimnasia gana. Un tipo al lado te reconoce: "¿Vos no sos Manuel?" Te abraza sin conocerte. Llorás. Esa noche llamás a Carli: "Cuando se pueda, quiero volver." Carli se ríe: "Ya lo sé, nene. Ya estoy en eso."';return 'Vas al Bosque. Te metés en la popular. Cantás 90 minutos. Gimnasia gana. Salís del estadio y respirás el olor a eucalipto y a pasto cortado. Ese olor es tu infancia. Le mandás un mensaje al Pocho: "Qué lindo es venir acá." Te contesta: "Qué lindo sería que volvieras, boludo."'},fx:()=>{S+=2}},
+    {t:()=>lastStayed?'"No sé. Capaz soy un boludo"':'Lo mirás por tele',s:()=>lastStayed?'Sos honesto. No siempre hay una respuesta heroica.':'Tu vida ahora está en otro lado. Ir al Bosque te desenfoca.',r:()=>{if(lastStayed)return 'El pibe se ríe. "Somos todos boludos acá, ¿no?" Y tiene razón. Capaz eso es Gimnasia: un club lleno de boludos que se quedan cuando todo se cae. Dos años después, cuando Gimnasia asciende, vos estás ahí. No como capitán, no como héroe. Como un boludo más, con la camiseta puesta. Y eso alcanza.';return 'Lo ves por televisión. Gimnasia gana y vos gritás los goles solo en tu departamento. Después apagás la tele y te queda una sensación rara. Alivio y algo más. Algo que no tiene nombre. Capaz es nostalgia. Capaz es culpa. Capaz es las dos.'},fx:()=>{S+=1}}
+  ]
+}
+];
+
+function gv(v){return typeof v==='function'?v():v}
+
+function ending(){
+  if(lastStayed&&S>=11)return{l:'Final',t:'Ídolo del lobo',b:'Te quedaste en la B. Peleaste cada partido como si fuera la final de la Libertadores. Cuando Gimnasia ascendió en 2013, eras el capitán. El día que volvieron a Primera, el Bosque coreó tu nombre diez minutos. Rafa estaba en la platea con la camiseta puesta. Claudia lo filmó llorando y te lo mandó por mensaje. El Pocho se metió a la cancha y te abrazó. Mari te esperaba afuera con los ojos rojos. Nunca jugaste en Europa. Nunca fuiste a un Mundial. Pero cuando un pibe entra a las inferiores de Gimnasia, alguien le dice: "¿Ves esa foto en el pasillo? Es Manuel. El que nunca se fue."'};
+  if(lastStayed)return{l:'Final',t:'El que se quedó',b:'Te quedaste cuando todos agarraban las valijas. Jugaste en la B, te bancaste viajes de mierda y canchas de tierra. Cuando Gimnasia ascendió, eras parte del plantel. No eras la tapa del Olé, pero eras el tipo que nunca agarró la puerta. El Pocho tiene una foto tuya con la camiseta del ascenso en el taller donde labura. "Este es mi amigo", le dice a todo el mundo. Carli sigue siendo tu representante. "Nunca me diste un mango, pero me diste la mejor historia", te dice un día tomando una cerveza.'};
+  if(!lastStayed&&S>=11)return{l:'Final',t:'El pibe que salió de la plata',b:'Te fuiste de Gimnasia y la carrera te llevó a donde nunca imaginaste. Clubes grandes, hinchadas que cantan tu nombre sin saber de dónde venís. Pero cada vez que volvés a La Plata —y volvés seguido— pasás por el Bosque. Bajás la ventanilla y respirás el olor a eucalipto y a pasto cortado. Ese olor es tu infancia, Rafa llevándote a la cancha de la mano, Claudia esperándote con la comida. El Pocho te sigue puteando por haberte ido. Pero cada cumpleaños te manda el mismo mensaje: "Feliz cumple, traidor. Te quiero."'};
+  return{l:'Final',t:'Una carrera lejos del bosque',b:'Hiciste carrera en otros clubes. No fuiste tapa de revista, pero viviste del fútbol hasta los 32, que es más de lo que puede decir la mayoría. Cuando colgaste los botines, volviste a La Plata. Ahora laburás en las inferiores de Gimnasia, enseñándole a pibes que tienen la misma cara de hambre que tenías vos a los 17. Un día, uno de 15 te pregunta: "Profe, ¿usted jugó en Primera?" Le sonreís. "Algo así, flaco. Algo así." El Pocho te viene a buscar los viernes para ir a comer. "Volviste", te dice siempre. "Volviste."'};
+}
+
+function render(){
+  if(ci===0){
+    app.innerHTML='<div class="intro"><div class="i-tag">Un juego narrativo</div><div class="i-title">La carrera de Manuel</div><div class="i-club">Gimnasia y Esgrima La Plata</div><div class="i-desc">Año 2006. Tenés 17 años y Pedro Troglio te cita al primer equipo del Lobo. Cada decisión define tu carrera. No hay vuelta atrás.</div><button class="btn-main" onclick="ci=1;render()">Empezar</button></div>';
+    return;
+  }
+  if(ci>scenes.length){showEnd();return}
+  const s=scenes[ci-1];
+  const inf=gv(s.info).map(([l,v])=>'<div class="info-i"><div class="info-l">'+l+'</div><div class="info-v">'+v+'</div></div>').join('');
+  const chs=s.choices.map((c,i)=>'<button class="opt" onclick="pick('+i+')" id="o'+i+'"><div class="opt-icon">'+String.fromCharCode(65+i)+'</div><div class="opt-c"><div class="opt-t">'+gv(c.t)+'</div><div class="opt-s">'+gv(c.s)+'</div></div></button>').join('');
+  app.innerHTML='<div class="scene"><div class="hdr"><div class="hdr-l"><div class="hdr-shield">GE</div><span class="hdr-club">Gimnasia</span></div><div class="hdr-r"><span class="hdr-tag">'+s.tag+'</span><span class="hdr-date">'+s.date+'</span></div></div><div class="card"><div class="card-label">'+gv(s.label)+'</div><div class="card-title">'+gv(s.title)+'</div><div class="card-body">'+gv(s.body)+'</div></div><div class="info">'+inf+'</div><div class="q-label">'+gv(s.prompt)+'</div><div class="opts">'+chs+'</div><div class="res" id="res"></div><button class="nbtn" id="nb" onclick="ci++;render()">Continuar</button></div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(i){
+  const s=scenes[ci-1];
+  const c=s.choices[i];
+  document.querySelectorAll('.opt').forEach((b,j)=>{if(j===i)b.classList.add('sel');else b.classList.add('dim')});
+  if(c.fx)c.fx();
+  const res=$('res');
+  res.style.display='block';
+  res.textContent=gv(c.r);
+  $('nb').style.display='block';
+}
+
+function showEnd(){
+  const e=ending();
+  app.innerHTML='<div class="end"><div class="end-l">'+e.l+'</div><div class="end-t">'+e.t+'</div><div class="end-b">'+e.b+'</div><div class="joke"><div class="joke-text">"Evidentemente esto de la programación no es lo mío"</div><div class="flag"><div class="flag-stripe"></div><div class="flag-stripe"></div></div></div><button class="rbtn" onclick="S=0;ci=0;lastStayed=true;render()">Jugar de nuevo</button></div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+</script>
+</body>
+</html>
